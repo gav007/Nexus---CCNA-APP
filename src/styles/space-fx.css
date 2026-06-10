@@ -2,6 +2,7 @@
  * Ambient space layer + space micro-interactions, kept out of main.css
  * (same pattern as theme-black.css / effects.css).
  *   1. .space-backdrop — fixed starfield canvas + nebula glow (SpaceBackdrop.jsx).
+ *   2. .btn-primary shine — light sweep + hover lift, pure CSS.
  * All colors derive from the active theme's tokens; the component skips
  * rendering entirely on tudublin-light.
  */
@@ -101,5 +102,55 @@
 @media (prefers-reduced-motion: reduce) {
   .neb {
     animation: none;
+  }
+}
+
+/* ── 2. Primary-button shine ─────────────────────────────────────────── */
+/* A light sweep across the primary CTA on hover. The sweep is literal
+   white light (not a theme color), softened on the light theme so it
+   doesn't blow out the teal gradient. */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled)::after {
+  left: 130%;
+}
+
+[data-theme="tudublin-light"] .btn-primary::after {
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+/* Hover lift: replaces (not stacks on) the base .btn -1px lift, and deepens
+   the resting shadow with a teal bloom. */
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--shadow-button),
+    0 8px 20px color-mix(in srgb, var(--teal) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after {
+    display: none;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: none;
+    box-shadow: var(--shadow-button);
   }
 }
