@@ -6,9 +6,11 @@
 //   - Returning user: readiness score, resume action, weekly momentum,
 //     weakest-area drill, and a slim tools strip.
 
+import { motion, useReducedMotion } from "framer-motion";
 import ReadinessRing from "../components/ReadinessRing";
 import CoachCard from "../components/CoachCard";
 import { cardFxProps } from "../helpers/cardFx";
+import { STAGGER_PAGE, STAGGER_ITEM } from "../helpers/stagger";
 
 function HomePage({
   stats,
@@ -23,6 +25,7 @@ function HomePage({
   onResume,
   onDrillWeak,
 }) {
+  const reduceMotion = useReducedMotion();
   const hasData = readiness.hasData;
   const canResume = hasData && Boolean(resumePoint);
   const weekPercent =
@@ -35,8 +38,13 @@ function HomePage({
     : "Take your first quiz to see your score";
 
   return (
-    <main className="screen home-screen">
-      <header className="dash-head dash-head--centered">
+    <motion.main
+      className="screen home-screen"
+      variants={STAGGER_PAGE}
+      initial={reduceMotion ? false : "hidden"}
+      animate="show"
+    >
+      <motion.header className="dash-head dash-head--centered" variants={STAGGER_ITEM}>
         <div className="dash-emblem-shell">
           <img className="dash-emblem" src="/dashboard-icon.png" alt="" />
         </div>
@@ -44,9 +52,9 @@ function HomePage({
         <h1 className="dash-brand">
           <span className="brand-heading-accent">Nexus</span>
         </h1>
-      </header>
+      </motion.header>
 
-      <section className="readiness-hero fx-card" {...cardFxProps}>
+      <motion.section className="readiness-hero fx-card" variants={STAGGER_ITEM} {...cardFxProps}>
         <ReadinessRing
           percent={readiness.percent}
           label={readiness.label}
@@ -113,9 +121,9 @@ function HomePage({
             </>
           )}
         </div>
-      </section>
+      </motion.section>
 
-      <div className="stat-line" aria-label="Question bank summary">
+      <motion.div className="stat-line" aria-label="Question bank summary" variants={STAGGER_ITEM}>
         <span>
           <strong>{formatNumber(stats.totalQuestions)}</strong> questions
         </span>
@@ -131,10 +139,10 @@ function HomePage({
         <span>
           <strong>{stats.totalGroups}</strong> topics
         </span>
-      </div>
+      </motion.div>
 
       {hasData && (
-        <section className="week-strip fx-card" {...cardFxProps}>
+        <motion.section className="week-strip fx-card" variants={STAGGER_ITEM} {...cardFxProps}>
           <div className="week-strip__head">
             <span>This week</span>
             <span className="week-strip__meta">
@@ -158,11 +166,15 @@ function HomePage({
           >
             <div className="week-bar__fill" style={{ transform: `scaleX(${weekPercent / 100})` }} />
           </div>
-        </section>
+        </motion.section>
       )}
 
       {hasData && weakArea && (
-        <section className="weak-card fx-card fx-card--orange" {...cardFxProps}>
+        <motion.section
+          className="weak-card fx-card fx-card--orange"
+          variants={STAGGER_ITEM}
+          {...cardFxProps}
+        >
           <div className="weak-card__copy">
             <p className="eyebrow">Weakest area</p>
             <p className="weak-card__title">
@@ -176,11 +188,13 @@ function HomePage({
           <button className="btn btn-secondary" type="button" onClick={onDrillWeak}>
             Drill 10
           </button>
-        </section>
+        </motion.section>
       )}
 
-      <CoachCard context={coachContext} gate={coachGate} />
-    </main>
+      <motion.div variants={STAGGER_ITEM}>
+        <CoachCard context={coachContext} gate={coachGate} />
+      </motion.div>
+    </motion.main>
   );
 }
 

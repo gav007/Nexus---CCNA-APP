@@ -2,10 +2,12 @@
 // Study tools hub. Flashcards and Exam Challenge are live; the other tools
 // stay as clean placeholders until they are worth building properly.
 
+import { motion, useReducedMotion } from 'framer-motion';
 import { ToolIcon } from '../components/IconPlaceholders';
 import { getProgressSummary } from '../helpers/progressStore';
 import { isSupabaseConfigured } from '../helpers/authStore';
 import { cardFxProps } from '../helpers/cardFx';
+import { STAGGER_PAGE, STAGGER_ITEM } from '../helpers/stagger';
 
 function ToolsPage({
   progress,
@@ -24,15 +26,21 @@ function ToolsPage({
   const hasProgress = summary.sessionsCompleted > 0;
   const recentSessions = (progress.sessions || []).slice(0, 8);
   const synced = isSupabaseConfigured && Boolean(user);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <main className="screen tools-screen">
-      <header className="screen-header">
+    <motion.main
+      className="screen tools-screen"
+      variants={STAGGER_PAGE}
+      initial={reduceMotion ? false : 'hidden'}
+      animate="show"
+    >
+      <motion.header className="screen-header" variants={STAGGER_ITEM}>
         <h1>Tools</h1>
         <p>Extra study modes for turning quiz results into sharper practice.</p>
-      </header>
+      </motion.header>
 
-      <section className="practice-toggle-card fx-card" {...cardFxProps}>
+      <motion.section className="practice-toggle-card fx-card" variants={STAGGER_ITEM} {...cardFxProps}>
         <div>
           <h2>Practice mode</h2>
           <p>
@@ -51,9 +59,9 @@ function ToolsPage({
         >
           <span className="toggle-switch__knob" />
         </button>
-      </section>
+      </motion.section>
 
-      <section className="tools-list">
+      <motion.section className="tools-list" variants={STAGGER_ITEM}>
         <article className="large-tool-card fx-card" {...cardFxProps}>
           <ToolIcon type="flashcards" />
           <div>
@@ -117,9 +125,9 @@ function ToolsPage({
             </button>
           </div>
         </article>
-      </section>
+      </motion.section>
 
-      <article className="large-tool-card fx-card" {...cardFxProps}>
+      <motion.article className="large-tool-card fx-card" variants={STAGGER_ITEM} {...cardFxProps}>
         <ToolIcon type="modules" />
         <div>
           <span className="status-chip">Modules</span>
@@ -133,10 +141,10 @@ function ToolsPage({
             Choose Course
           </button>
         </div>
-      </article>
+      </motion.article>
 
       {recentSessions.length > 0 && (
-        <section className="history-card">
+        <motion.section className="history-card" variants={STAGGER_ITEM}>
           <div className="section-header-row">
             <h2>Recent quizzes</h2>
             <span className="status-chip">{summary.sessionsCompleted} total</span>
@@ -162,7 +170,7 @@ function ToolsPage({
               </article>
             ))}
           </div>
-        </section>
+        </motion.section>
       )}
 
       <article className="large-tool-card local-data-card">
@@ -187,7 +195,7 @@ function ToolsPage({
           </button>
         </div>
       </article>
-    </main>
+    </motion.main>
   );
 }
 

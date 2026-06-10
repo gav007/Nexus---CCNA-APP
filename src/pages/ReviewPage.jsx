@@ -19,7 +19,9 @@ import {
   getStudyStreak,
   getWeakestModule,
 } from '../helpers/progressStore';
+import { motion, useReducedMotion } from 'framer-motion';
 import { cardFxProps } from '../helpers/cardFx';
+import { STAGGER_PAGE, STAGGER_ITEM } from '../helpers/stagger';
 
 function ReviewPage({
   progress,
@@ -40,30 +42,41 @@ function ReviewPage({
   const domainPerformance = getDomainPerformance(progress, groups);
   const hasProgress = summary.sessionsCompleted > 0 && summary.totalQuestions > 0;
   const hasReviewContent = hasProgress || flaggedQuestions.length > 0;
+  const reduceMotion = useReducedMotion();
 
   return (
-    <main className="screen review-screen">
-      <header className="screen-header">
+    <motion.main
+      className="screen review-screen"
+      variants={STAGGER_PAGE}
+      initial={reduceMotion ? false : 'hidden'}
+      animate="show"
+    >
+      <motion.header className="screen-header" variants={STAGGER_ITEM}>
         <h1>Review</h1>
         <p>How exam-ready you are, and what to drill next.</p>
-      </header>
+      </motion.header>
 
       {!hasReviewContent && (
-        <section className="empty-state-card">
+        <motion.section className="empty-state-card" variants={STAGGER_ITEM}>
           <EmptyStateIcon />
           <h2>Review</h2>
           <p>Complete a few quizzes and your weakest modules will appear here.</p>
           <button className="btn btn-primary" type="button" onClick={onBackToQuiz}>
             Start quizzing
           </button>
-        </section>
+        </motion.section>
       )}
 
       {hasReviewContent && (
         <>
           {hasProgress && (
             <>
-              <section className="review-readiness fx-card" aria-label="Exam readiness" {...cardFxProps}>
+              <motion.section
+                className="review-readiness fx-card"
+                aria-label="Exam readiness"
+                variants={STAGGER_ITEM}
+                {...cardFxProps}
+              >
                 <ReadinessRing
                   percent={readiness.percent}
                   label={readiness.label}
@@ -113,16 +126,20 @@ function ReviewPage({
                     </p>
                   </div>
                 </details>
-              </section>
+              </motion.section>
 
-              <div className="section-band">
+              <motion.div className="section-band" variants={STAGGER_ITEM}>
                 <p className="section-band__title">Your progress</p>
                 <StreakCard streak={streak} />
                 <ActivityHeatmap calendar={calendar} />
                 <DomainRadar data={domainPerformance} />
-              </div>
+              </motion.div>
 
-              <section className="next-drill-card fx-card fx-card--orange" {...cardFxProps}>
+              <motion.section
+                className="next-drill-card fx-card fx-card--orange"
+                variants={STAGGER_ITEM}
+                {...cardFxProps}
+              >
                 <span className="status-chip status-chip--accent">Next best drill</span>
                 {weakestModule ? (
                   <>
@@ -141,7 +158,7 @@ function ReviewPage({
                     </button>
                   </>
                 )}
-              </section>
+              </motion.section>
 
               <PerformanceSection
                 title="Module Performance"
@@ -225,7 +242,7 @@ function ReviewPage({
           )}
         </>
       )}
-    </main>
+    </motion.main>
   );
 }
 

@@ -3,11 +3,13 @@
 // as the original MVP; this file mainly improves the mobile quiz experience.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import QuestionCard from '../components/QuestionCard';
 import FeedbackPanel from '../components/FeedbackPanel';
 import { getQuestionId } from '../helpers/progressStore';
 import { checkAnswer } from '../helpers/scoreQuiz';
 import { haptics } from '../helpers/haptics';
+import { STAGGER_PAGE, STAGGER_ITEM } from '../helpers/stagger';
 
 function QuizPage({
   group,
@@ -30,6 +32,8 @@ function QuizPage({
   const [selectedAnswers, setSelectedAnswers] = useState([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [currentResult, setCurrentResult] = useState(null);
+
+  const reduceMotion = useReducedMotion();
 
   // Accumulate results here so onComplete always receives the full list.
   const allResultsRef = useRef([]);
@@ -146,8 +150,13 @@ function QuizPage({
   }
 
   return (
-    <main className="quiz-page focused-quiz-page">
-      <header ref={quizTopRef} className="quiz-topbar">
+    <motion.main
+      className="quiz-page focused-quiz-page"
+      variants={STAGGER_PAGE}
+      initial={reduceMotion ? false : 'hidden'}
+      animate="show"
+    >
+      <motion.header ref={quizTopRef} className="quiz-topbar" variants={STAGGER_ITEM}>
         <button className="quiz-close-button" type="button" onClick={onExit} aria-label="Exit quiz">
           &lt;
         </button>
@@ -159,9 +168,9 @@ function QuizPage({
         <div className="quiz-count">
           Question {currentIndex + 1} / {questions.length}
         </div>
-      </header>
+      </motion.header>
 
-      <div className="quiz-settings-row">
+      <motion.div className="quiz-settings-row" variants={STAGGER_ITEM}>
         <QuizSettingToggle
           label="Score voice"
           enabled={scoreVoiceEnabled}
@@ -174,9 +183,9 @@ function QuizPage({
           onToggle={onToggleStudyMusic}
           ariaLabel="Toggle music"
         />
-      </div>
+      </motion.div>
 
-      <div className="quiz-progress-row">
+      <motion.div className="quiz-progress-row" variants={STAGGER_ITEM}>
         <div
           className="progress-track"
           role="progressbar"
@@ -188,23 +197,25 @@ function QuizPage({
           <div className="progress-fill" style={{ transform: `scaleX(${progressPercent / 100})` }} />
         </div>
         <span>{progressPercent}%</span>
-      </div>
+      </motion.div>
 
-      {isAnswerable ? (
-        <QuestionCard
-          question={currentQuestion}
-          selectedAnswers={selectedAnswers}
-          isSubmitted={isSubmitted}
-          onSelectAnswer={handleSelectAnswer}
-        />
-      ) : (
-        <div className="warning-card">
-          <p>This question has no answer choices and is not a matching question.</p>
-          {currentQuestion.question && (
-            <p className="warning-card-detail">{cleanQuestionText(currentQuestion.question)}</p>
-          )}
-        </div>
-      )}
+      <motion.div variants={STAGGER_ITEM}>
+        {isAnswerable ? (
+          <QuestionCard
+            question={currentQuestion}
+            selectedAnswers={selectedAnswers}
+            isSubmitted={isSubmitted}
+            onSelectAnswer={handleSelectAnswer}
+          />
+        ) : (
+          <div className="warning-card">
+            <p>This question has no answer choices and is not a matching question.</p>
+            {currentQuestion.question && (
+              <p className="warning-card-detail">{cleanQuestionText(currentQuestion.question)}</p>
+            )}
+          </div>
+        )}
+      </motion.div>
 
       {isSubmitted && (
         <div ref={feedbackRef} className="feedback-anchor">
@@ -219,7 +230,7 @@ function QuizPage({
         </div>
       )}
 
-      <div className="quiz-actions">
+      <motion.div className="quiz-actions" variants={STAGGER_ITEM}>
         {!isSubmitted && (
           <>
             <p className="quiz-action-helper">{getActionHelperText(isMultiAnswer, isMatching)}</p>
@@ -244,8 +255,8 @@ function QuizPage({
             <span className="btn-arrow">-&gt;</span>
           </button>
         )}
-      </div>
-    </main>
+      </motion.div>
+    </motion.main>
   );
 }
 
