@@ -3,6 +3,7 @@
 
 import DatasetStats from '../components/DatasetStats';
 import { CourseIcon } from '../components/IconPlaceholders';
+import { cardFxProps } from '../helpers/cardFx';
 
 function CourseSelectPage({ stats, courses, onBack, onChooseCourse }) {
   return (
@@ -23,9 +24,10 @@ function CourseSelectPage({ stats, courses, onBack, onChooseCourse }) {
         {courses.map(course => (
           <button
             key={course.name}
-            className="course-select-card"
+            className="course-select-card fx-card"
             type="button"
             onClick={() => onChooseCourse(course.name)}
+            {...cardFxProps}
           >
             <div className="course-icon-panel">
               <CourseIcon courseName={course.name} />

@@ -2,12 +2,14 @@
 // Current + longest study streak (consecutive days with a quiz). Data comes
 // from getStudyStreak. Pure presentation.
 
+import { cardFxProps } from '../helpers/cardFx';
+
 function StreakCard({ streak }) {
   const { current, longest } = streak;
   const isOnAStreak = current > 0;
 
   return (
-    <section className={`streak-card ${isOnAStreak ? 'is-active' : ''}`}>
+    <section className={`streak-card fx-card ${isOnAStreak ? 'is-active' : ''}`} {...cardFxProps}>
       <div className="streak-card__flame" aria-hidden="true">{isOnAStreak ? '🔥' : '○'}</div>
 
       <div className="streak-card__main">

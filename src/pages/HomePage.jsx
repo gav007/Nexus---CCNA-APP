@@ -8,6 +8,7 @@
 
 import ReadinessRing from "../components/ReadinessRing";
 import CoachCard from "../components/CoachCard";
+import { cardFxProps } from "../helpers/cardFx";
 
 function HomePage({
   stats,
@@ -45,7 +46,7 @@ function HomePage({
         </h1>
       </header>
 
-      <section className="readiness-hero">
+      <section className="readiness-hero fx-card" {...cardFxProps}>
         <ReadinessRing
           percent={readiness.percent}
           label={readiness.label}
@@ -133,7 +134,7 @@ function HomePage({
       </div>
 
       {hasData && (
-        <section className="week-strip">
+        <section className="week-strip fx-card" {...cardFxProps}>
           <div className="week-strip__head">
             <span>This week</span>
             <span className="week-strip__meta">
@@ -161,7 +162,7 @@ function HomePage({
       )}
 
       {hasData && weakArea && (
-        <section className="weak-card">
+        <section className="weak-card fx-card fx-card--orange" {...cardFxProps}>
           <div className="weak-card__copy">
             <p className="eyebrow">Weakest area</p>
             <p className="weak-card__title">

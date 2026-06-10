@@ -3,13 +3,15 @@
 // data (columns of day cells with a 0-4 intensity level) comes from
 // getActivityCalendar in progressStore.
 
+import { cardFxProps } from '../helpers/cardFx';
+
 const LEGEND_LEVELS = [0, 1, 2, 3, 4];
 
 function ActivityHeatmap({ calendar }) {
   const { columns, activeDays, totalSessions } = calendar;
 
   return (
-    <section className="heatmap-card">
+    <section className="heatmap-card fx-card" {...cardFxProps}>
       <div className="section-header-row">
         <div>
           <h2>Study activity</h2>

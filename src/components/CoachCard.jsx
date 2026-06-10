@@ -5,6 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { fetchCoachFeedback } from '../helpers/aiClient';
+import { cardFxProps } from '../helpers/cardFx';
 
 const CACHE_KEY = 'ccna-coach-cache.v1';
 
@@ -17,7 +18,7 @@ function CoachCard({ context, gate }) {
   // Locked state: not enough data yet. Deterministic, no AI call.
   if (!gate.ready) {
     return (
-      <section className="coach-card coach-card--locked">
+      <section className="coach-card coach-card--locked fx-card" {...cardFxProps}>
         <div className="coach-card__head">
           <span className="coach-card__spark" aria-hidden="true">✦</span>
           <h2>Coach's read</h2>
@@ -54,7 +55,7 @@ function CoachCard({ context, gate }) {
     : null;
 
   return (
-    <section className="coach-card">
+    <section className="coach-card fx-card" {...cardFxProps}>
       <div className="coach-card__head">
         <span className="coach-card__spark" aria-hidden="true">✦</span>
         <h2>Coach's read</h2>

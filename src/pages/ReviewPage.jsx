@@ -19,6 +19,7 @@ import {
   getStudyStreak,
   getWeakestModule,
 } from '../helpers/progressStore';
+import { cardFxProps } from '../helpers/cardFx';
 
 function ReviewPage({
   progress,
@@ -62,7 +63,7 @@ function ReviewPage({
         <>
           {hasProgress && (
             <>
-              <section className="review-readiness" aria-label="Exam readiness">
+              <section className="review-readiness fx-card" aria-label="Exam readiness" {...cardFxProps}>
                 <ReadinessRing
                   percent={readiness.percent}
                   label={readiness.label}
@@ -121,7 +122,7 @@ function ReviewPage({
                 <DomainRadar data={domainPerformance} />
               </div>
 
-              <section className="next-drill-card">
+              <section className="next-drill-card fx-card fx-card--orange" {...cardFxProps}>
                 <span className="status-chip status-chip--accent">Next best drill</span>
                 {weakestModule ? (
                   <>

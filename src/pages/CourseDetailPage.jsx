@@ -2,6 +2,7 @@
 // Shows one course's module/checkpoint list and session size selector.
 
 import { getSourceProgressMap } from '../helpers/progressStore';
+import { cardFxProps } from '../helpers/cardFx';
 
 const SESSION_SIZES = [5, 10, 20, 'All'];
 
@@ -40,7 +41,7 @@ function CourseDetailPage({
         <p>{course.detailSubtitle}</p>
       </header>
 
-      <section className="course-summary-card">
+      <section className="course-summary-card fx-card" {...cardFxProps}>
         <div>
           <p className="eyebrow">Your progress</p>
           <h2>Ready to drill</h2>
@@ -112,7 +113,10 @@ function ModuleCard({ group, progress, sessionSize, onStartQuiz }) {
       : '';
 
   return (
-    <article className={`module-card ${isCheckpoint ? 'checkpoint' : ''} ${hasProgress ? 'has-progress' : ''}`}>
+    <article
+      className={`module-card fx-card ${isCheckpoint ? 'checkpoint' : ''} ${hasProgress ? 'has-progress' : ''}`}
+      {...cardFxProps}
+    >
       <div className="module-card-main">
         <div className="module-card__badges">
           <span className="status-chip">{isCheckpoint ? 'Checkpoint' : 'Module'}</span>

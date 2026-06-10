@@ -5,6 +5,7 @@
 import { ToolIcon } from '../components/IconPlaceholders';
 import { getProgressSummary } from '../helpers/progressStore';
 import { isSupabaseConfigured } from '../helpers/authStore';
+import { cardFxProps } from '../helpers/cardFx';
 
 function ToolsPage({
   progress,
@@ -31,7 +32,7 @@ function ToolsPage({
         <p>Extra study modes for turning quiz results into sharper practice.</p>
       </header>
 
-      <section className="practice-toggle-card">
+      <section className="practice-toggle-card fx-card" {...cardFxProps}>
         <div>
           <h2>Practice mode</h2>
           <p>
@@ -53,7 +54,7 @@ function ToolsPage({
       </section>
 
       <section className="tools-list">
-        <article className="large-tool-card">
+        <article className="large-tool-card fx-card" {...cardFxProps}>
           <ToolIcon type="flashcards" />
           <div>
             <span className="status-chip status-chip--live">Live</span>
@@ -69,7 +70,7 @@ function ToolsPage({
           </div>
         </article>
 
-        <article className="large-tool-card">
+        <article className="large-tool-card fx-card" {...cardFxProps}>
           <ToolIcon type="subnet" />
           <div>
             <span className="status-chip status-chip--live">Live</span>
@@ -85,7 +86,7 @@ function ToolsPage({
           </div>
         </article>
 
-        <article className="large-tool-card">
+        <article className="large-tool-card fx-card" {...cardFxProps}>
           <ToolIcon type="binary" />
           <div>
             <span className="status-chip status-chip--live">Live</span>
@@ -101,7 +102,7 @@ function ToolsPage({
           </div>
         </article>
 
-        <article className="large-tool-card live-tool-card">
+        <article className="large-tool-card live-tool-card fx-card" {...cardFxProps}>
           <ToolIcon type="exam" />
           <div>
             <span className="status-chip status-chip--accent">Mixed drill</span>
@@ -118,7 +119,7 @@ function ToolsPage({
         </article>
       </section>
 
-      <article className="large-tool-card">
+      <article className="large-tool-card fx-card" {...cardFxProps}>
         <ToolIcon type="modules" />
         <div>
           <span className="status-chip">Modules</span>

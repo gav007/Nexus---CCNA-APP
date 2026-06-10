@@ -4,6 +4,8 @@
 // CSS variables and stays crisp at any size. Data comes from
 // getDomainPerformance: [{ domain, short, accuracy (0-100|null), attempts }].
 
+import { cardFxProps } from '../helpers/cardFx';
+
 const CENTER = 120;
 const RADIUS = 84;
 const RINGS = [25, 50, 75, 100];
@@ -28,7 +30,7 @@ function DomainRadar({ data }) {
     .join(' ');
 
   return (
-    <section className="radar-card">
+    <section className="radar-card fx-card" {...cardFxProps}>
       <div className="section-header-row">
         <div>
           <h2>Domain coverage</h2>

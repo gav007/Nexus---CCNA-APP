@@ -3,6 +3,7 @@
  * (same pattern as theme-black.css / effects.css).
  *   1. .space-backdrop — fixed starfield canvas + nebula glow (SpaceBackdrop.jsx).
  *   2. .btn-primary shine — light sweep + hover lift, pure CSS.
+ *   3. .fx-card — pointer-tracked card glow + 3D tilt (helpers/cardFx.js).
  * All colors derive from the active theme's tokens; the component skips
  * rendering entirely on tudublin-light.
  */
@@ -152,5 +153,49 @@
   .btn-primary:hover:not(:disabled) {
     transform: none;
     box-shadow: var(--shadow-button);
+  }
+}
+
+/* ── 3. Card glow + tilt (.fx-card, handlers in helpers/cardFx.js) ───── */
+/* border-color is included so cards that already transition it
+   (.course-select-card) keep that behavior when this rule wins the cascade. */
+.fx-card {
+  position: relative;
+  transition:
+    transform 0.22s ease-out,
+    border-color 0.16s ease;
+  will-change: transform;
+}
+
+/* The glow overlay. None of the attached cards use ::after (the corner-dot
+   pattern lives on .question-card, which is not an fx-card) — audit before
+   attaching to new surfaces, and use an inner <span> if ::after is taken. */
+.fx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glow-o, 0);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--teal) 10%, transparent),
+    transparent 62%
+  );
+}
+
+/* Weakest-area cards run warm. */
+.fx-card--orange::after {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--orange) 9%, transparent),
+    transparent 62%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-card {
+    transition: border-color 0.16s ease;
   }
 }
