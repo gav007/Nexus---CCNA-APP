@@ -1,0 +1,48 @@
+/* ============================================================
+   THEME: Black ("Lights Out")
+   An X / Twitter-flavoured pure-black mode. Imported separately so it
+   doesn't bloat main.css — to add another theme, copy this file, change the
+   [data-theme] id + values, import it in App.jsx, and add it to THEMES in
+   helpers/theme.js. Every variable name here mirrors the other themes, so all
+   components work unchanged.
+   ============================================================ */
+[data-theme="black"] {
+  --bg: #000000;
+  --bg-2: #060708;
+  --surface: #0a0c0e;
+  --surface-2: #121417;
+  --surface-3: #1a1d21;
+  --surface-soft: rgba(255, 255, 255, 0.04);
+  --card-grad: linear-gradient(145deg, var(--surface-2), var(--surface));
+  --inset: #121417;
+  --border: #2f3336;        /* X border grey — separation comes from borders, not fills */
+  --border-strong: #3d4146;
+
+  --text: #e7e9ea;          /* X off-white */
+  --text-soft: #cdd0d2;
+  --text-muted: #71767b;    /* X grey */
+  --text-faint: #565a5e;
+
+  --teal: #1d9bf0;          /* X blue = primary accent */
+  --teal-dark: #1a8cd8;
+  --orange: #f7943e;        /* warm secondary that survives on pure black */
+  --orange-soft: rgba(247, 148, 62, 0.14);
+  --amber: #ffd400;
+  --amber-soft: rgba(255, 212, 0, 0.12);
+  --green: #00ba7c;         /* X green */
+  --green-soft: rgba(0, 186, 124, 0.16);
+  --red: #f4212e;           /* X red */
+  --red-soft: rgba(244, 33, 46, 0.16);
+
+  --on-primary: #ffffff;    /* white text on the blue primary buttons */
+  --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.6);
+  --shadow-button: 0 12px 30px rgba(29, 155, 240, 0.22);
+  --glow-1: rgba(29, 155, 240, 0.05);
+  --glow-2: rgba(29, 155, 240, 0.02);
+  --dot-color: rgba(255, 255, 255, 0.04);   /* near-flat; X is mostly texture-free */
+
+  /* X typography: one uniform neo-grotesque everywhere (no separate display
+     face). Inter is the closest free match to X's proprietary "Chirp". */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

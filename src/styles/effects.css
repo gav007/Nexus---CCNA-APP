@@ -1,0 +1,219 @@
+/* effects.css
+ * Full-screen motion overlays kept out of main.css so it stays manageable.
+ *   1. .intro-splash  — the launch spin-up + boom (IntroSplash.jsx), driven by
+ *      CSS @keyframes so it runs off the main thread (smooth even at launch).
+ *   2. .meteor-wipe   — meteor-shower theme swap curtain (MeteorShower.jsx)
+ *   3. .app--intro-reveal — the dashboard "settle" once the intro clears
+ * All three are theme-aware (var tokens) and collapse under reduce-motion.
+ */
+
+/* ── 1. Launch splash ─────────────────────────────────────────────────── */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(
+      120% 85% at 50% 44%,
+      color-mix(in srgb, var(--teal) 12%, var(--bg)) 0%,
+      var(--bg) 62%
+    );
+}
+
+/* Static starfield: scattered radial-gradient dots, theme-aware (driven off
+   --text so they never vanish on the light theme), no animation. */
+.intro-splash__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --star: color-mix(in srgb, var(--text) 88%, transparent);
+  --star-soft: color-mix(in srgb, var(--text) 52%, transparent);
+  --star-teal: color-mix(in srgb, var(--teal) 78%, transparent);
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(2px 2px at 14% 16%, var(--star), transparent 62%),
+    radial-gradient(1.5px 1.5px at 82% 12%, var(--star), transparent 62%),
+    radial-gradient(1px 1px at 68% 26%, var(--star-soft), transparent 60%),
+    radial-gradient(2px 2px at 24% 70%, var(--star), transparent 62%),
+    radial-gradient(1.5px 1.5px at 90% 64%, var(--star-teal), transparent 60%),
+    radial-gradient(1px 1px at 8% 48%, var(--star-soft), transparent 60%),
+    radial-gradient(1.5px 1.5px at 54% 7%, var(--star), transparent 62%),
+    radial-gradient(1px 1px at 38% 33%, var(--star-soft), transparent 60%),
+    radial-gradient(2px 2px at 73% 83%, var(--star), transparent 62%),
+    radial-gradient(1px 1px at 16% 88%, var(--star-soft), transparent 60%),
+    radial-gradient(1.5px 1.5px at 46% 93%, var(--star-teal), transparent 60%),
+    radial-gradient(1px 1px at 94% 30%, var(--star-soft), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 72%, var(--star), transparent 62%),
+    radial-gradient(1px 1px at 30% 13%, var(--star-soft), transparent 60%),
+    radial-gradient(2px 2px at 86% 90%, var(--star), transparent 62%),
+    radial-gradient(1px 1px at 78% 44%, var(--star-soft), transparent 60%),
+    radial-gradient(1px 1px at 60% 58%, var(--star-soft), transparent 60%),
+    radial-gradient(1.5px 1.5px at 4% 30%, var(--star-soft), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash__stars {
+    opacity: 0.85;
+  }
+}
+
+.intro-splash__stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Rotating wrapper: one continuous accelerate (slow → fast), its own easing so
+   it never decelerates before the boom. Separate element from the logo so the
+   rotation and the scale/fade don't fight over `transform`. */
+.intro-splash__spin {
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: introSpin 2.4s cubic-bezier(0.45, 0, 0.85, 0.55) both;
+}
+
+@keyframes introSpin {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(1120deg);
+  }
+}
+
+.intro-splash__logo {
+  width: min(58vw, 268px);
+  height: auto;
+  transform-origin: 50% 50%;
+  will-change: transform, filter, opacity;
+  /* Snap in fast (visible by ~0.3s) → hold → boom out. Per-phase custom curves;
+     increasing blur masks the whirling wordmark (blur-to-mask). */
+  animation: introLogo 2.4s both;
+}
+
+@keyframes introLogo {
+  0% {
+    transform: scale(0.84);
+    opacity: 0;
+    filter: blur(5px);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  12% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+    animation-timing-function: linear;
+  }
+  68% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(1px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.4);
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+    filter: blur(7px);
+  }
+}
+
+/* Shockwave ring that bursts outward on the boom. */
+.intro-splash__ring {
+  position: absolute;
+  width: min(60vw, 300px);
+  height: min(60vw, 300px);
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--teal) 65%, transparent);
+  box-shadow:
+    0 0 44px color-mix(in srgb, var(--teal) 32%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--teal) 18%, transparent);
+  will-change: transform, opacity;
+  animation: introRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes introRing {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.78);
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.intro-splash__hint {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--text) 38%, transparent);
+  opacity: 0;
+  animation: introHint 1.4s ease forwards;
+  animation-delay: 0.7s;
+}
+
+@keyframes introHint {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── 2. Meteor-shower theme-swap curtain ──────────────────────────────── */
+.meteor-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* ── 3. App settle after the intro clears ─────────────────────────────── */
+/* No `forwards` on purpose: when the animation ends the element reverts to
+ * no transform, so position:fixed children (nav, toggles) anchor correctly. */
+.app--intro-reveal {
+  animation: appIntroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes appIntroReveal {
+  from {
+    transform: scale(1.05);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none;
+  }
+  .app--intro-reveal {
+    animation: none;
+  }
+}

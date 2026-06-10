@@ -1,0 +1,1 @@
+Place only the images/assets for this exact module or checkpoint here. Do not mix images from other sources.
