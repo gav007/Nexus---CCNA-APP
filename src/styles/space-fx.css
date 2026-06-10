@@ -1,0 +1,105 @@
+/* space-fx.css
+ * Ambient space layer + space micro-interactions, kept out of main.css
+ * (same pattern as theme-black.css / effects.css).
+ *   1. .space-backdrop — fixed starfield canvas + nebula glow (SpaceBackdrop.jsx).
+ * All colors derive from the active theme's tokens; the component skips
+ * rendering entirely on tudublin-light.
+ */
+
+/* ── 1. Space backdrop (starfield + nebula) ──────────────────────────── */
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.starfield-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Nebula: 2–3 very soft blurred glows drifting slowly behind content.
+   `screen` blending needs a dark bg — another reason the component skips
+   the light theme. Layer opacity 0.38 is the owner-approved default
+   (keep within 0.3–0.45). */
+.nebula-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.38;
+}
+
+.neb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+}
+
+.neb-1 {
+  width: 64vmin;
+  height: 64vmin;
+  top: -14vmin;
+  left: -16vmin;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--teal) 32%, transparent),
+    transparent 70%
+  );
+  animation: neb-float 38s ease-in-out infinite alternate;
+}
+
+.neb-2 {
+  width: 70vmin;
+  height: 70vmin;
+  bottom: -22vmin;
+  right: -18vmin;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--teal) 26%, transparent),
+    transparent 70%
+  );
+  animation: neb-float 46s ease-in-out infinite alternate-reverse;
+}
+
+/* The middle nebula is "indigo": the theme's teal hue-shifted +30°, so it
+   recolors with the theme. Browsers without relative color syntax keep the
+   plain teal fallback above. */
+@supports (color: hsl(from red calc(h + 30deg) s l)) {
+  .neb-2 {
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, hsl(from var(--teal) calc(h + 30deg) s l) 26%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+.neb-3 {
+  width: 38vmin;
+  height: 38vmin;
+  top: 42%;
+  right: -12vmin;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orange) 13%, transparent),
+    transparent 70%
+  );
+  animation: neb-float 52s ease-in-out infinite alternate;
+}
+
+@keyframes neb-float {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(6vmin, 4vmin) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neb {
+    animation: none;
+  }
+}

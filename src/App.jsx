@@ -51,9 +51,11 @@ import SubnetTrainerPage from './pages/SubnetTrainerPage';
 import BinaryGamePage from './pages/BinaryGamePage';
 import IntroSplash, { markIntroSeen, shouldPlayIntro } from './components/IntroSplash';
 import MeteorShower from './components/MeteorShower';
+import SpaceBackdrop from './components/SpaceBackdrop';
 import './styles/main.css';
 import './styles/theme-black.css';
 import './styles/effects.css';
+import './styles/space-fx.css';
 
 const COURSE_ORDER = ['CCNA1', 'CCNA2', 'CCNA3'];
 const SCORE_VOICE_MUSIC_RESUME_DELAY_MS = 1800;
@@ -448,6 +450,8 @@ function App() {
       {themeWipe && (
         <MeteorShower dark={!wipeTargetLight} onDone={handleThemeWipeDone} />
       )}
+
+      <SpaceBackdrop theme={theme} />
 
       <div
         className={`app ${showBottomNav ? 'has-bottom-nav' : 'quiz-mode'}${
