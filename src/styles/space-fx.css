@@ -4,6 +4,7 @@
  *   1. .space-backdrop — fixed starfield canvas + nebula glow (SpaceBackdrop.jsx).
  *   2. .btn-primary shine — light sweep + hover lift, pure CSS.
  *   3. .fx-card — pointer-tracked card glow + 3D tilt (helpers/cardFx.js).
+ *   4. .readiness-ring__orbit — comet riding the readiness ring's stroke.
  * All colors derive from the active theme's tokens; the component skips
  * rendering entirely on tudublin-light.
  */
@@ -197,5 +198,47 @@
 @media (prefers-reduced-motion: reduce) {
   .fx-card {
     transition: border-color 0.16s ease;
+  }
+}
+
+/* ── 4. Readiness-ring orbit comet (ReadinessRing.jsx) ───────────────── */
+/* A rotating full-size wrapper with the dot offset to the ring's stroke
+   radius: the SVG is 208px with viewBox 140 and r=54, so the stroke sits
+   54/140 × 208 ≈ 80.2px from the 104px center — dot center 23.8px from
+   the top, minus half the 7px dot. One revolution every 7s. */
+.readiness-ring__orbit {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 208px;
+  height: 208px;
+  margin-left: -104px;
+  animation: ring-orbit 7s linear infinite;
+  pointer-events: none;
+}
+
+.readiness-ring__comet {
+  position: absolute;
+  top: 20.3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal) 30%, white);
+  box-shadow:
+    0 0 8px 2px color-mix(in srgb, var(--teal) 85%, transparent),
+    0 0 22px 7px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+@keyframes ring-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readiness-ring__orbit {
+    display: none;
   }
 }
